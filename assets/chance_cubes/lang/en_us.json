@@ -1,0 +1,11 @@
+{
+  "block.chance_cubes.chance_cube": "Chance Cube",
+  "block.chance_cubes.compact_giant_cube": "Compact Giant Chance Cube",
+  "block.chance_cubes.chance_icosahedron": "Chance Icosahedron",
+  "block.chance_cubes.cube_dispenser": "Cube Dispenser",
+  "item.chance_cubes.chance_pendant_tier1": "Chance Pendant (Tier 1)",
+  "item.chance_cubes.chance_pendant_tier2": "Chance Pendant (Tier 2)",
+  "item.chance_cubes.chance_pendant_tier3": "Chance Pendant (Tier 3)",
+  "item.chance_cubes.silk_pendant": "Silk Pendant",
+  "item.chance_cubes.scanner": "Chance Cube Scanner"
+}

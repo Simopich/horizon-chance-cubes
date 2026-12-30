@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "chance_cubes:chance_cube",
+    "chance_cubes:compact_giant_cube",
+    "chance_cubes:chance_icosahedron",
+    "chance_cubes:cube_dispenser"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IRI",
+    "RCR",
+    "IRI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "C": "chance_cubes:chance_cube"
+  },
+  "result": {
+    "id": "chance_cubes:cube_dispenser",
+    "count": 1
+  }
+}

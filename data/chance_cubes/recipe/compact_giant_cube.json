@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CDC",
+    "CCC"
+  ],
+  "key": {
+    "C": "chance_cubes:chance_cube",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "chance_cubes:compact_giant_cube",
+    "count": 1
+  }
+}

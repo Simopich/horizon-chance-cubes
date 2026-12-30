@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "RSR",
+    " I "
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "S": "minecraft:spyglass",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "chance_cubes:scanner",
+    "count": 1
+  }
+}

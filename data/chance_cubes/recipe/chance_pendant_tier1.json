@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "LCL",
+    " G "
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "L": "minecraft:lapis_lazuli",
+    "C": "chance_cubes:chance_cube",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "chance_cubes:chance_pendant_tier1",
+    "count": 1
+  }
+}

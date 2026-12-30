@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "DPD",
+    " N "
+  ],
+  "key": {
+    "N": "minecraft:netherite_ingot",
+    "D": "minecraft:diamond_block",
+    "P": "chance_cubes:chance_pendant_tier2"
+  },
+  "result": {
+    "id": "chance_cubes:chance_pendant_tier3",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "DPD",
+    " E "
+  ],
+  "key": {
+    "E": "minecraft:emerald",
+    "D": "minecraft:diamond",
+    "P": "chance_cubes:chance_pendant_tier1"
+  },
+  "result": {
+    "id": "chance_cubes:chance_pendant_tier2",
+    "count": 1
+  }
+}

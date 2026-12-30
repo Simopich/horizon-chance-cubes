@@ -1,0 +1,15 @@
+[package]
+name = "chance_cubes"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Original standalone Rust/Horizon Chance Cubes mod with a -100..+100 chance system, 55 distinct rewards, pendants, scanner, giant cubes, icosahedrons, and cube dispenser."
+
+[package.metadata.horizon]
+sdk = "32847fd831fbc510add5a2596e3350a8df2d0790"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+
+[dev-dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "GWG",
+    " C "
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "G": "minecraft:gold_ingot",
+    "W": "minecraft:white_wool",
+    "C": "chance_cubes:chance_cube"
+  },
+  "result": {
+    "id": "chance_cubes:silk_pendant",
+    "count": 1
+  }
+}
