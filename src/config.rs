@@ -100,20 +100,23 @@ max_chance = {}\n",
     }
 
     pub fn load_or_create(host: &dyn ServerHost) -> Self {
-        let Ok(path) = ConfigPath::new(CONFIG_FILE_NAME) else {
-            return Self::default();
-        };
-        let files = host.config_files();
-        match files.read(&path) {
-            Ok(bytes) => {
-                let text = String::from_utf8_lossy(&bytes);
-                Self::parse_toml(&text)
-            }
-            Err(_) => {
-                let cfg = Self::default();
-                let _ = files.write(&path, cfg.to_toml().as_bytes());
-                cfg
-            }
+        if let Ok(path) = ConfigPath::new(CONFIG_FILE_NAME)
+            && let Ok(bytes) = host.config_files().read(&path)
+        {
+            let text = String::from_utf8_lossy(&bytes);
+            return Self::parse_toml(&text);
         }
+        // Fallback for modpack `.hpack` overrides stored in `horizon-mods/.horizon-mod-data/chance_cubes/server.toml`.
+        if let Ok(path) = ConfigPath::new("server.toml")
+            && let Ok(bytes) = host.data_files().read(&path)
+        {
+            let text = String::from_utf8_lossy(&bytes);
+            return Self::parse_toml(&text);
+        }
+        let cfg = Self::default();
+        if let Ok(path) = ConfigPath::new(CONFIG_FILE_NAME) {
+            let _ = host.config_files().write(&path, cfg.to_toml().as_bytes());
+        }
+        cfg
     }
 }
