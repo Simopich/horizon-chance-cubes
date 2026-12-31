@@ -83,10 +83,43 @@ fn read_chance(nbt: &mod_api::Compound) -> Option<i32> {
     }
 }
 
+fn chance_color(cat: RewardCategory) -> &'static str {
+    match cat {
+        RewardCategory::VeryLucky => "#38BDF8",
+        RewardCategory::Lucky => "#4CAF50",
+        RewardCategory::Neutral => "#FBBF24",
+        RewardCategory::Unlucky => "#F97316",
+        RewardCategory::Chaos => "#EF4444",
+    }
+}
+
+pub fn chance_open_waila_nbt(chance: i32) -> mod_api::Compound {
+    let clamped = chance.clamp(-100, 100);
+    let cat = RewardCategory::from_chance(clamped);
+
+    let mut bar = mod_api::Compound::new();
+    bar.insert("label".into(), Tag::String(format!("Chance: {clamped:+}").as_str().into()));
+    bar.insert("value".into(), Tag::Int(clamped + 100));
+    bar.insert("max".into(), Tag::Int(200));
+    bar.insert("color".into(), Tag::String(chance_color(cat).into()));
+
+    let mut section = mod_api::Compound::new();
+    section.insert(
+        "lines".into(),
+        Tag::List(vec![Tag::String(format!("Tier: {}", cat.label()).as_str().into())]),
+    );
+    section.insert("bar".into(), Tag::Compound(bar));
+    section
+}
+
 fn ensure_cube_chance(host: &mut dyn ServerHost, be: BlockEntityRef, pos: [i32; 3]) -> i32 {
-    if let Some(data) = be.data(host)
+    if let Some(mut data) = be.data(host)
         && let Some(c) = read_chance(&data)
     {
+        if !matches!(data.get(&"open_waila".into()), Some(Tag::Compound(_))) {
+            data.insert("open_waila".into(), Tag::Compound(chance_open_waila_nbt(c)));
+            let _ = be.merge_data(host, data);
+        }
         return c;
     }
     let cfg = get_config(host);
@@ -95,6 +128,10 @@ fn ensure_cube_chance(host: &mut dyn ServerHost, be: BlockEntityRef, pos: [i32; 
     if let Some(mut nbt) = be.data(host) {
         nbt.insert(NBT_CHANCE.into(), Tag::Int(chance));
         nbt.insert(NBT_INIT.into(), Tag::Byte(1));
+        nbt.insert(
+            "open_waila".into(),
+            Tag::Compound(chance_open_waila_nbt(chance)),
+        );
         let _ = be.merge_data(host, nbt);
     }
     chance
@@ -755,5 +792,26 @@ mod tests {
             seen.insert(select_reward(0, true, &mut r1).id);
         }
         assert!(seen.len() >= 3, "expected varied reward selection");
+    }
+
+    #[test]
+    fn open_waila_compound_matches_chance_and_tier() {
+        let lucky = chance_open_waila_nbt(75);
+        assert!(matches!(lucky.get(&"lines".into()), Some(Tag::List(l)) if l.len() == 1));
+        let Some(Tag::Compound(bar)) = lucky.get(&"bar".into()) else {
+            panic!("expected open_waila.bar compound");
+        };
+        assert_eq!(bar.get(&"label".into()), Some(&Tag::String("Chance: +75".into())));
+        assert_eq!(bar.get(&"value".into()), Some(&Tag::Int(175)));
+        assert_eq!(bar.get(&"max".into()), Some(&Tag::Int(200)));
+        assert_eq!(bar.get(&"color".into()), Some(&Tag::String("#38BDF8".into())));
+
+        let chaos = chance_open_waila_nbt(-150);
+        let Some(Tag::Compound(cbar)) = chaos.get(&"bar".into()) else {
+            panic!("expected open_waila.bar compound");
+        };
+        assert_eq!(cbar.get(&"label".into()), Some(&Tag::String("Chance: -100".into())));
+        assert_eq!(cbar.get(&"value".into()), Some(&Tag::Int(0)));
+        assert_eq!(cbar.get(&"color".into()), Some(&Tag::String("#EF4444".into())));
     }
 }

@@ -1,6 +1,6 @@
 id = "chance_cubes"
 name = "Chance Cubes"
-version = "0.1.1"
+version = "0.1.2"
 description = "Break Chance Cubes for 55+ unpredictable rewards ranging from -100 (chaos) to +100 (very lucky), with Giant Cubes, Icosahedrons, Cube Dispenser, Chance/Silk Pendants, and Scanner."
 authors = ["Simopich"]
 license = "MIT"
@@ -9,5 +9,5 @@ side = "both"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "fc0317c8b7f96ed8dde5c27042ecff906150e71f8f8591b05a18dc377af3cb082fc2dfb8b2f43e8ddbb65f3b20e44e966f3dc57379e75c4255d0a67fcaf7503e"
+sha512 = "41d33ea9474d36c2e1a4df74356063579109952b56340d260147f3a6558ae4ee2e108600d24c89b5f19fa0967039f5222980b1c58af205bf364e42145ed0fcf5"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
