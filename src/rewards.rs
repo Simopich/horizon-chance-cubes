@@ -145,22 +145,21 @@ pub const REWARDS: &[RewardSpec] = &[
     RewardSpec { id: "tnt_drop_prank", name: "Short-Fuse TNT Drop", chance_value: -62, category: RewardCategory::Chaos, griefing: true },
 ];
 
-/// Simple deterministic `xorshift64` PRNG (no external dependencies required).
+/// Deterministic SplitMix64 PRNG (no external dependencies required).
 #[derive(Clone, Debug)]
 pub struct Rng(u64);
 
 impl Rng {
     pub fn new(seed: u64) -> Self {
-        Self(if seed == 0 { 0x9E37_79B9_7F4A_7C15 } else { seed })
+        Self(seed)
     }
 
     pub fn next_u64(&mut self) -> u64 {
-        let mut x = self.0;
-        x ^= x << 13;
-        x ^= x >> 7;
-        x ^= x << 17;
-        self.0 = x;
-        x
+        self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = self.0;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
     }
 
     pub fn next_range_i32(&mut self, min: i32, max: i32) -> i32 {
@@ -1054,5 +1053,28 @@ pub fn run_delayed_action(host: &mut dyn ServerHost, action: DelayedAction) {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rng_small_seeds_well_distributed() {
+        let mut high = 0usize;
+        let mut low = 0usize;
+        for seed in 0..1000u64 {
+            let v = Rng::new(seed).next_u64();
+            if v >= (1u64 << 63) {
+                high += 1;
+            } else {
+                low += 1;
+            }
+        }
+        assert!(
+            high > 400 && low > 400,
+            "expected balanced first rolls across seeds 0..1000, got low={low}, high={high}"
+        );
     }
 }
